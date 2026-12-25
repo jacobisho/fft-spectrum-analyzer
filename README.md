@@ -20,7 +20,7 @@ The VHDL dots stop at about -84 dB, which is one step of the output. Bins that r
 |---|---|
 | VHDL against the integer model | every bin identical, for 8 to 1024 points |
 | Largest error against numpy | 1.97 steps |
-| Largest error allowed | 16.8 steps for a full-scale real input at 256 points |
+| Largest error allowed | at 256 points, 16.8 steps for full-scale real inputs and 19.0 for complex |
 | Simulators | all 13 checks pass in GHDL 5.0.1 and NVC |
 
 The limit is worked out from the rounding in each stage, not picked to make the test pass. See [docs/error-bound.md](docs/error-bound.md).
