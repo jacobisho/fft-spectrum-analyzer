@@ -54,6 +54,7 @@ architecture rtl of de10_top is
   signal power          : unsigned(35 downto 0);
   signal peak_bin       : unsigned(6 downto 0);
   signal peak_size      : unsigned(8 downto 0);
+  signal tenth_khz      : natural range 0 to 999 := 0;
   signal bin_digits, khz_digits : unsigned(11 downto 0) := (others => '0');
 
   function to_digits(x : natural range 0 to 999) return unsigned is
@@ -113,7 +114,8 @@ begin
     if rising_edge(CLOCK_50) then
       bin_digits <= to_digits(to_integer(peak_bin));
       -- One bin is 50 MHz / 512 / 256 = 381.47 Hz, or 15625 / 4096 steps of 0.1 kHz.
-      khz_digits <= to_digits(to_integer(shift_right(peak_bin * to_unsigned(15625, 14) + 2048, 12)));
+      tenth_khz  <= to_integer(shift_right(peak_bin * to_unsigned(15625, 14) + 2048, 12));
+      khz_digits <= to_digits(tenth_khz);
       for i in 0 to 9 loop
         LEDR(i) <= '0';
         if to_integer(peak_size) > 448 - 27 * (10 - i) + 13 then
